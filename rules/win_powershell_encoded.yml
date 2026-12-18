@@ -1,0 +1,31 @@
+title: PowerShell Encoded Command Execution
+id: 5d6a4e2c-3b71-4f0a-9c1e-8a2f7b6d1c90
+status: experimental
+description: Detects PowerShell launched with a base64-encoded command, a common way to hide payload content from casual review.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+author: Ayush Patel
+date: 2026/12/18
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+    CommandLine|contains:
+      - ' -enc '
+      - ' -EncodedCommand '
+      - ' -e JAB'
+  condition: selection
+fields:
+  - Image
+  - CommandLine
+  - ParentImage
+falsepositives:
+  - Administrative scripts that legitimately use encoded command blocks
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.001

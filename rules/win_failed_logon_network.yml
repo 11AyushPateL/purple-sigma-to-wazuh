@@ -1,0 +1,22 @@
+title: Failed Network Logon
+id: 9f1d2b3a-77c4-4f6e-a1b0-2d5c8e4f7a11
+status: stable
+description: A network logon failed. Useful as a building block for brute-force and spraying correlations rather than on its own.
+references:
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4625
+author: Ayush Patel
+date: 2026/12/18
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+    LogonType: 3
+  condition: selection
+falsepositives:
+  - Users with stale mapped drives or saved credentials
+level: low
+tags:
+  - attack.credential_access
+  - attack.t1110

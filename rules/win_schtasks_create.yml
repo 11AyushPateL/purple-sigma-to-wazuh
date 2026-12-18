@@ -1,0 +1,25 @@
+title: Scheduled Task Created Or Modified
+id: c3a8f5e1-0b92-4d3e-8f7a-6e1d9c2b4a55
+status: experimental
+description: Scheduled task creation or modification via schtasks. Two selections are ORed, so this converts to two Wazuh rules.
+references:
+  - https://attack.mitre.org/techniques/T1053/005/
+author: Ayush Patel
+date: 2026/12/18
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  task_create:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|contains: '/create'
+  task_change:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|contains: '/change'
+  condition: 1 of them
+falsepositives:
+  - Software installers and management agents that register tasks
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1053.005
